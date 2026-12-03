@@ -221,6 +221,9 @@ describe('tentukanStatusHari', () => {
   it('hanya IN, masih berjalan → belum ada baris', () => {
     expect(tentukanStatusHari({ ...dasar, masuk: 'VALID', sudahLewatBatas: false })).toBeNull();
   });
+  it('IN DITANDAI masih berjalan → belum ada baris', () => {
+    expect(tentukanStatusHari({ ...dasar, masuk: 'DITANDAI', sudahLewatBatas: false })).toBeNull();
+  });
   it('ada DITANDAI → PERLU_REVIEW', () => {
     expect(tentukanStatusHari({ ...dasar, masuk: 'DITANDAI', pulang: 'VALID' })).toBe('PERLU_REVIEW');
   });

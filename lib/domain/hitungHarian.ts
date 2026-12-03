@@ -217,6 +217,8 @@ export function tentukanStatusHari(i: InputStatusHari): StatusHari | null {
     // Hari tanpa absensi & tanpa catatan = OFF (tidak dibayar) setelah hari lewat.
     return i.sudahLewatBatas ? 'OFF' : null;
   }
+  // Hari berjalan (IN tanpa OUT, masih dalam batas durasi) belum dibuatkan baris.
+  if (i.masuk && !i.pulang && !i.sudahLewatBatas) return null;
   // Ada absensi. Ditandai, di luar jadwal, atau bentrok dengan izin → perlu ditinjau.
   if (i.masuk === 'DITANDAI' || i.pulang === 'DITANDAI' || !i.adaJadwalKerja || i.ketidakhadiran) {
     return 'PERLU_REVIEW';
