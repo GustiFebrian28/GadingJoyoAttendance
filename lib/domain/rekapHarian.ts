@@ -14,6 +14,9 @@ import { hitungHarian, tentukanStatusHari, type PengaturanHarian, type StatusHar
 import { jadwalHari, type BarisShift, type DbAtauTx } from '@/lib/domain/jadwal';
 import { tambahHari, tanggalWib, wibKeInstan } from '@/lib/waktu';
 
+/** Penanda baris yang ditetapkan OFF oleh Supervisor (7.7) — dihormati hitung ulang selama hari itu belum lengkap. */
+export const PENANDA_OFF = 'Ditetapkan OFF oleh Supervisor';
+
 export type HasilRekap = 'DIBUAT' | 'DIPERBARUI' | 'SAMA' | 'TERKUNCI' | 'DIHAPUS' | 'TIDAK_ADA';
 
 export function pengaturanHarian(peta: PetaPengaturan, s: BarisShift | null, overrideLembur: number | null): PengaturanHarian {
@@ -95,6 +98,12 @@ export async function hitungUlangHari(
   });
   // Hari bukan hari kerja tanpa absensi & tanpa catatan → tidak perlu baris.
   if (!adaAbsensi && !izin && !j.kerja) status = null;
+
+  // Hari yang ditetapkan OFF tetap OFF selama belum menjadi lengkap/berubah jenis (mis. dikoreksi jadi HADIR).
+  if (lama?.statusHari === 'OFF' && lama.reviewNote?.startsWith(PENANDA_OFF)
+    && (status == null || status === 'BELUM_LENGKAP' || status === 'PERLU_REVIEW' || status === 'OFF')) {
+    return 'SAMA';
+  }
 
   if (status == null) {
     if (lama) {

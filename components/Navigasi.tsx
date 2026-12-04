@@ -2,16 +2,16 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Clock, Users } from 'lucide-react';
+import { CheckSquare, Clock, Eye, PenLine, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export interface ItemNav {
   href: string;
   label: string;
-  ikon: 'absen' | 'akun';
+  ikon: 'absen' | 'akun' | 'pantau' | 'persetujuan' | 'manual';
 }
 
-const IKON = { absen: Clock, akun: Users };
+const IKON = { absen: Clock, akun: Users, pantau: Eye, persetujuan: CheckSquare, manual: PenLine };
 
 /** Tab atas (desktop) atau navigasi bawah (HP). */
 export function Navigasi({ item, varian }: { item: ItemNav[]; varian: 'atas' | 'bawah' }) {

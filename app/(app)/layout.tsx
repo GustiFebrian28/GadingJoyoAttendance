@@ -9,6 +9,9 @@ export const dynamic = 'force-dynamic';
 /** Menu sesuai role. Disembunyikan bukan pengamanan — tiap halaman/aksi tetap memanggil wajibSesi(roles). */
 const MENU: (ItemNav & { roles: Role[] })[] = [
   { href: '/', label: 'Absen', ikon: 'absen', roles: ['EMPLOYEE', 'ADMIN', 'SUPERVISOR'] },
+  { href: '/pantau', label: 'Pantau', ikon: 'pantau', roles: ['ADMIN', 'SUPERVISOR'] },
+  { href: '/persetujuan', label: 'Persetujuan', ikon: 'persetujuan', roles: ['ADMIN', 'SUPERVISOR'] },
+  { href: '/input-manual', label: 'Manual', ikon: 'manual', roles: ['ADMIN', 'SUPERVISOR'] },
   { href: '/akun', label: 'Akun', ikon: 'akun', roles: ['ADMIN', 'SUPERVISOR'] },
 ];
 

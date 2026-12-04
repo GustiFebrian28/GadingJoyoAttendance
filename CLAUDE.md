@@ -15,7 +15,7 @@ Next.js 14 App Router + TS strict · Tailwind + shadcn/ui · Supabase Postgres v
 
 ## Struktur
 - `lib/auth/` — `pin.ts` (aturan & hash PIN), `token.ts`, `layanan.ts` (login/sesi inti, bebas Next), `akun.ts` (kelola akun), `wajibSesi.ts` (satu pintu otorisasi).
-- `lib/domain/` — `jadwal.ts` (jadwal hari), `gps.ts` (murni), `absensi.ts` (masuk/pulang), `rekapHarian.ts`, `koreksi.ts`; `lib/foto.ts` (Storage privat, signed URL).
+- `lib/domain/` — `jadwal.ts` (jadwal hari), `gps.ts` (murni), `absensi.ts` (masuk/pulang), `rekapHarian.ts`, `koreksi.ts` (validasi & pengajuan), `hakPersetujuan.ts` (siapa boleh memutuskan, murni), `persetujuan.ts` (antrean, keputusan, input manual), `pantau.ts` (pantau harian, Tetapkan OFF); `lib/foto.ts` (Storage privat); `/api/foto/[id]` = foto untuk Admin/Supervisor lewat signed URL berumur pendek.
 - `actions/` — Server Actions (Zod + `wajibSesi` di dalam `jalankanAksi`).
 - `supabase/seed.sql` — NILAI UJI khusus lokal; `npm run akun-awal` membuat GJ-001 Supervisor & GJ-002 Admin (PIN sementara dicetak sekali).
 - `supabase/migrations/` — **sumber kebenaran** skema, constraint, RLS deny-all, view `v_saldo_kasbon`, seed pengaturan.
@@ -46,4 +46,5 @@ Bahasa Indonesia penuh. Rupiah `Rp1.234.567`; tanggal `dd/MM/yyyy` atau "Sab, 28
 - [x] M2 — `waktu.ts`, `hitungHarian.ts`, 15/15 tes lulus
 - [x] M3 — Auth (login ID+PIN, argon2id + migrasi hash lama, sesi 7 hari + perpanjangan, penguncian, pengikatan HP, rate limit IP, ganti PIN) & tab Akun. Diuji di browser (viewport HP); **uji di HP sungguhan belum**
 - [x] M4 — Absen Saya (kamera + GPS + foto ke Storage via `/api/absen`), rekap harian (`lib/domain/rekapHarian.ts`) + lembur PENDING otomatis, cron `/api/cron/rekap-harian`, pengajuan koreksi karyawan. **Uji di HP Android & iPhone sungguhan belum** (butuh HTTPS)
-- [ ] M5 … M10
+- [x] M5 — Pantau (`/pantau`), Persetujuan (`/persetujuan`: ditandai, koreksi & manual, lembur), Input Manual (`/input-manual`), Tetapkan OFF. 91 tes lulus. Catatan: komponen gaji di Persetujuan menyusul di M7. OFF ditandai lewat awalan `PENANDA_OFF` di `review_note` (tanpa kolom baru). `source = MANUAL` bila penginput ≠ pemilik absensi, selain itu `KOREKSI`.
+- [ ] M6 … M10
